@@ -447,7 +447,13 @@
       .link { text-decoration: underline; }
     }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .link, .theme-button, .download-btn { transition: none; } }
+    /* Embedded (e.g. Google Sites iframe): fill the frame instead of floating as a card inside it */
+    html.embed body { background: var(--paper); }
+    html.embed .page { width: 100%; margin: 0; border: 0; box-shadow: none; }
   </style>
+  <script>
+    if (window.self !== window.top) document.documentElement.classList.add('embed');
+  </script>
 </head>
 <body>
   <main class="page">
@@ -643,6 +649,16 @@
 
       renderTheme();
     })();
+  </script>
+  <script>
+    // When embedded (Google Sites), open the PDF and external links in a new tab
+    // so visitors are not trapped inside the frame.
+    if (window.self !== window.top) {
+      document.querySelectorAll('a[href="/resume.pdf"], a[href^="http"]').forEach((a) => {
+        a.target = '_blank';
+        a.rel = 'noopener';
+      });
+    }
   </script>
 </body>
 </html>
