@@ -450,6 +450,16 @@
     /* Embedded (e.g. Google Sites iframe): fill the frame instead of floating as a card inside it */
     html.embed body { background: var(--paper); }
     html.embed .page { width: 100%; margin: 0; border: 0; box-shadow: none; }
+    /* Embedded frames are a touch narrower than the direct card: trim side
+       padding and give the contact column more room so lines like the
+       location don't wrap the way they don't on the direct page. */
+    html.embed .hero { padding-left: 40px; padding-right: 40px; grid-template-columns: minmax(0, 1.5fr) minmax(280px, .55fr); }
+    html.embed .main-col { padding-left: 40px; padding-right: 40px; }
+    html.embed .side-col { padding-left: 28px; padding-right: 28px; }
+    html.embed .footer-note { padding-left: 40px; padding-right: 40px; }
+    @media (min-width: 561px) {
+      html.embed .terminal .value { white-space: nowrap; }
+    }
   </style>
   <script>
     if (window.self !== window.top) document.documentElement.classList.add('embed');
