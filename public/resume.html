@@ -460,6 +460,22 @@
     @media (min-width: 561px) {
       html.embed .terminal .value { white-space: nowrap; }
     }
+    /* Embedded on narrow frames (phones): the embed hero rule above outranks
+       the max-width:820px collapse, so restate the single-column layout at
+       embed specificity — otherwise the 280px contact column crushes the
+       name column to one character wide. */
+    @media (max-width: 820px) {
+      html.embed .hero { grid-template-columns: 1fr; padding-left: 28px; padding-right: 28px; }
+      html.embed .main-col { padding-left: 28px; padding-right: 28px; }
+      html.embed .side-col { padding-left: 28px; padding-right: 28px; }
+      html.embed .footer-note { padding-left: 28px; padding-right: 28px; }
+    }
+    @media (max-width: 560px) {
+      html.embed .hero { padding-left: max(20px, env(safe-area-inset-left)); padding-right: max(20px, env(safe-area-inset-right)); }
+      html.embed .main-col { padding-left: max(20px, env(safe-area-inset-left)); padding-right: max(20px, env(safe-area-inset-right)); }
+      html.embed .side-col { padding-left: max(20px, env(safe-area-inset-left)); padding-right: max(20px, env(safe-area-inset-right)); }
+      html.embed .footer-note { padding-left: max(20px, env(safe-area-inset-left)); padding-right: max(20px, env(safe-area-inset-right)); }
+    }
   </style>
   <script>
     if (window.self !== window.top) document.documentElement.classList.add('embed');
